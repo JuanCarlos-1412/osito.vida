@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Osito que manda besito 💋 → 💖</title>
+<meta name="theme-color" content="#f43f5e" />
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: radial-gradient(1200px 700px at 20% 10%, #ffe4e6, transparent),
+              radial-gradient(1200px 700px at 80% 0%, #ffe5ec, transparent),
+              linear-gradient(135deg, #ffeaf0, #ffdbe6);
+  display:grid; place-items:center; color:#64202a;
+}
+
+/* ===== Card ===== */
+.card{ width:min(980px, 92vw); background:rgba(255,255,255,.78); backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.7); border-radius:28px; padding:28px 22px;
+  box-shadow:0 24px 60px rgba(244,63,94,.18); }
+.card__header{ text-align:center }
+.card__title{ margin:0; font-size:clamp(26px,4vw,38px); letter-spacing:.2px }
+.card__subtitle{ margin:.25rem 0 .5rem; color:#a5162f; font-style:italic }
+.card__lead{ margin:.25rem 0 1rem; color:#9b1233 }
+
+/* ===== Stage ===== */
+.stage{ position:relative; width:100%; aspect-ratio:16/9; overflow:hidden;
+  border-radius:20px; background:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.35));
+  border:1px solid rgba(255,255,255,.6) }
+.floatH{ position:absolute; opacity:.45 }
+.floatH svg{ display:block }
+
+.hint{ position:absolute; left:50%; bottom:.5rem; transform:translateX(-50%); color:#b91c1c; font-weight:600; text-align:center; margin:0; z-index:1 }
+.tap{ position:absolute; inset:0; background:transparent; border:0; cursor:pointer; z-index:3 }
+
+/* ===== Animaciones principales ===== */
+@keyframes floatUp{ to{ transform:translateY(-520px); opacity:0 } }
+@keyframes bob { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-6px) } }
+@keyframes kissMove { 0%{ transform:translate(210px,190px) scale(.9); opacity:0 }
+  12%{ opacity:1 } 70%{ transform:translate(430px,120px) scale(1); opacity:1 }
+  100%{ transform:translate(500px,70px) scale(1.1); opacity:0 } }
+@keyframes heartGrow { 0%{ transform:translate(500px,70px) scale(.2) rotate(-8deg); opacity:0 }
+  30%{ opacity:1 } 60%{ transform:translate(500px,70px) scale(1.4) rotate(3deg); opacity:1 }
+  100%{ transform:translate(500px,70px) scale(1) rotate(0deg); opacity:.95 } }
+@keyframes heartBeat { 0%,100%{ transform: translate(500px,70px) scale(1) } 40%{ transform: translate(500px,70px) scale(1.05) } }
+.heartBeat { animation: heartBeat 2.4s ease-in-out infinite; }
+
+.bear{ animation:bob 2.6s ease-in-out infinite }
+.kiss, .heart { pointer-events:none }
+.play .kiss  { animation:kissMove 1.6s ease forwards }
+.play .heart { animation:heartGrow 2.2s ease forwards }
+
+/* Pulso central */
+.pulseRing{ position:absolute; left:50%; top:50%; width:20px; height:20px; border-radius:999px;
+  box-shadow:0 0 0 2px rgba(244,63,94,.55); transform:translate(-50%,-50%) scale(.6); opacity:.9; animation:pulse .9s forwards }
+@keyframes pulse{ to{ transform:translate(-50%,-50%) scale(3.2); opacity:0 } }
+
+/* ===== Besitos voladores ===== */
+.kissParticle{
+  position:absolute; left:0; top:0; z-index:2;
+  font-size:22px; line-height:1; opacity:0; pointer-events:none;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.12));
+  transform: translate(var(--sx), var(--sy)) scale(.9) rotate(var(--rot,0deg));
+  animation: kissFly var(--dur,1.9s) cubic-bezier(.22,.61,.36,1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes kissFly{
+  0%  { opacity:0; transform: translate(var(--sx), var(--sy)) scale(.9) rotate(var(--rot,0deg)); }
+  15% { opacity:1; }
+  70% { transform: translate(var(--mx), var(--my)) scale(1) rotate(var(--rot,0deg)); }
+  100%{ opacity:0; transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot,0deg)); }
+}
+
+/* ===== Carta (reemplaza el input) ===== */
+.letterWrap{ display:flex; flex-direction:column; align-items:center; gap:.6rem; margin-top:16px }
+.letter{ position:relative; display:flex; flex-direction:column; align-items:center; gap:.35rem;
+  background:linear-gradient(180deg,#fff,#ffe6eb); border:1px solid #ffd1da; border-radius:16px;
+  padding:14px 16px; cursor:pointer; box-shadow:0 10px 24px rgba(244,63,94,.18); }
+.letter:focus-visible{ outline:3px solid rgba(244,63,94,.35); outline-offset:4px }
+.letter__label{ font-weight:700; color:#b91c1c }
+.envelope{ width:64px; height:48px; position:relative }
+.envelope::before, .envelope::after{
+  content:""; position:absolute; left:0; right:0; height:100%; border-radius:6px;
+}
+.envelope::before{ top:0; background:#fff; border:1px solid #fbcfe8 }
+.envelope::after{ top:0; background:linear-gradient(180deg,#ffc1d1,#ff9fb6); clip-path:polygon(0 0, 100% 0, 50% 58%); border:1px solid #f9a8d4 }
+.letter:hover .envelope{ transform: translateY(-2px) }
+.letter__message{
+  width:min(680px, 86vw); background:#fff; border:1px solid #ffcdd7; border-radius:14px; padding:14px 16px;
+  color:#7a2532; box-shadow:0 10px 26px rgba(244,63,94,.18);
+}
+.letter__message[hidden]{ display:none; }
+.letter__message p{ margin:.25rem 0 }
+.btn{ padding:.55rem 1rem; border-radius:12px; border:0; background:#F43F5E; color:#fff; font-weight:700; box-shadow:0 10px 24px rgba(244,63,94,.25); cursor:pointer }
+.btn--ghost{ background:transparent; color:#b91c1c; border:1px solid rgba(244,63,94,.35) }
+
+/* Accesibilidad: suavizar si reduce movimiento */
+@media (prefers-reduced-motion: reduce){
+  .kissParticle{ animation-duration: 2.6s !important; }
+}
+</style>
+</head>
+<body>
+  <main class="card" aria-labelledby="titulo">
+    <header class="card__header">
+      <h1 id="titulo" class="card__title">Para <span id="nombreSpan">vida</span> 💖</h1>
+      <p id="dedicatoria" class="card__subtitle">Para usted, con todo mi amor 💌</p>
+      <p class="card__lead">Un osito le manda un besito que se convierte en un corazón gigante.</p>
+    </header>
+
+    <section class="stage" id="stage" aria-label="Animación de osito enviando besitos">
+      <!-- corazones de fondo -->
+      <div class="floatH" style="left:10%; bottom:-40px; animation:floatUp 8s linear infinite; animation-delay:.3s" aria-hidden="true">
+        <svg width="54" height="54" viewBox="0 0 90 90"><path d="M45 20 C 55 5, 85 10, 85 30 C 85 50, 65 60, 45 75 C 25 60, 5 50, 5 30 C 5 10, 35 5, 45 20 Z" fill="#fecdd3"/></svg>
+      </div>
+      <div class="floatH" style="left:25%; bottom:-60px; animation:floatUp 9s linear infinite; animation-delay:1.2s" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 90 90"><path d="M45 20 C 55 5, 85 10, 85 30 C 85 50, 65 60, 45 75 C 25 60, 5 50, 5 30 C 5 10, 35 5, 45 20 Z" fill="#fecdd3"/></svg>
+      </div>
+      <div class="floatH" style="left:70%; bottom:-80px; animation:floatUp 10s linear infinite; animation-delay:.8s" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 90 90"><path d="M45 20 C 55 5, 85 10, 85 30 C 85 50, 65 60, 45 75 C 25 60, 5 50, 5 30 C 5 10, 35 5, 45 20 Z" fill="#fecdd3"/></svg>
+      </div>
+
+      <!-- Escena -->
+      <svg id="scene" viewBox="0 0 900 500" width="100%" height="100%" role="img" aria-labelledby="sceneTitle sceneDesc">
+        <title id="sceneTitle">Osito enviando besos</title>
+        <desc id="sceneDesc">Besitos (💋 y ❤️) vuelan en curva hasta un corazón grande que late.</desc>
+
+        <ellipse cx="450" cy="430" rx="380" ry="40" fill="#fde2e4"/>
+
+        <g class="bear" transform="translate(40,10)">
+          <circle cx="240" cy="260" r="110" fill="#C6865A" />
+          <ellipse cx="240" cy="330" rx="90" ry="65" fill="#B17449" />
+          <ellipse cx="240" cy="330" rx="55" ry="40" fill="#EED3B1" />
+          <g>
+            <circle cx="240" cy="180" r="95" fill="#C6865A" />
+            <ellipse cx="240" cy="205" rx="70" ry="45" fill="#EED3B1" />
+            <circle cx="180" cy="115" r="28" fill="#C6865A" />
+            <circle cx="300" cy="115" r="28" fill="#C6865A" />
+            <circle cx="180" cy="115" r="16" fill="#EED3B1" />
+            <circle cx="300" cy="115" r="16" fill="#EED3B1" />
+            <circle cx="210" cy="170" r="6" fill="#2B2B2B" />
+            <circle cx="270" cy="170" r="6" fill="#2B2B2B" />
+            <circle cx="208" cy="168" r="2" fill="#ffffff" />
+            <circle cx="268" cy="168" r="2" fill="#ffffff" />
+            <ellipse cx="240" cy="195" rx="12" ry="9" fill="#2B2B2B" />
+            <path d="M230 212 q10 10 20 0" stroke="#8a4b2b" stroke-width="4" fill="none" />
+            <g transform="translate(240,210)"><circle class="lip" cx="0" cy="0" r="6" fill="#D9467E" /></g>
+          </g>
+          <ellipse cx="170" cy="340" rx="26" ry="40" fill="#C6865A" />
+          <ellipse cx="310" cy="340" rx="26" ry="40" fill="#C6865A" />
+        </g>
+
+        <text id="kiss" class="kiss" x="250" y="205" font-size="28" style="will-change:transform,opacity">💋</text>
+
+        <g id="heart" class="heart heartBeat" transform="translate(500,70)" style="will-change:transform,opacity">
+          <path d="M0 -30 C 30 -60, 90 -40, 90 5 C 90 50, 45 70, 0 100 C -45 70, -90 50, -90 5 C -90 -40, -30 -60, 0 -30 Z" fill="#F43F5E"/>
+          <path d="M-40 -10 C -20 -30, 0 -32, 8 -22" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".75"/>
+        </g>
+      </svg>
+
+      <p class="hint" id="hint" role="status">Toca/clic para más besitos</p>
+      <button id="tap" class="tap" aria-label="Repetir besito"></button>
+    </section>
+
+    <!-- Carta que se abre y muestra un texto -->
+    <section class="letterWrap" aria-label="Carta de amor">
+      <button id="btnCarta" class="letter" aria-expanded="false" aria-controls="cartaMensaje" type="button">
+        <span class="envelope" aria-hidden="true"></span>
+        <span class="letter__label">Toque la carta</span>
+      </button>
+      <div id="cartaMensaje" class="letter__message" hidden>
+        <!-- Cambia este texto por el que quieras -->
+        <p><strong>Para mi corazon 💌</strong></p>
+        <p>Gracias por existir. es mi lugar favorito en el mundo. la amito con todo mi corazón.Le escribo esta carta porque he estado reflexionando sobre todo lo que pasó y quería pedirle perdón por mi actitud. Sé que no ha sido la mejor en los últimos días y reconozco que le hice daño. Sé que me equivoqué y lo siento mucho.
+
+Me doy cuenta de que mis acciones y palabras fueron inapropiadas y que no supe manejar la situación de la manera correcta. Quiero que sepa que estoy dispuesto a aprender de mis errores y hacer todo lo posible para mejorar. la amito y nuestra relación es muy valiosa para mí, no quiero que mis errores la dañen...
+
+Gracias por tomarse un tiempo para leer mis palabras, espero que pronto podamos hablar y encontrar juntos la manera de seguir adelante es la mejor de todo el mundito  💖</p>
+        <div style="display:flex; gap:.5rem; justify-content:flex-end; margin-top:.5rem">
+          <button id="btnCerrarCarta" class="btn btn--ghost" type="button">Cerrar</button>
+          <button id="btnBesitosCarta" class="btn" type="button">Más besitos</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <noscript><div class="noscript">Activa JavaScript para ver la animación 💋 → 💖.</div></noscript>
+
+<script>
+/* ===== Animación del labio ===== */
+const lip = document.querySelector('.lip');
+if (lip && lip.animate) {
+  lip.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],
+              {duration:1200,iterations:Infinity,easing:'ease-in-out'});
+}
+
+/* ===== Elementos base ===== */
+const stage = document.getElementById('stage');
+const tap   = document.getElementById('tap');
+const hint  = document.getElementById('hint');
+
+function pulseRing(){
+  const ring = document.createElement('span');
+  ring.className = 'pulseRing';
+  stage.appendChild(ring);
+  setTimeout(()=> ring.remove(), 900);
+}
+
+/* ===== Besitos (💋/❤️) ===== */
+const ORIGIN = { x:210, y:190 };
+const HEART  = { x:500, y: 70 };
+
+function sendKisses(count=8, {mode='curve', speed='slow', size=22}={}){
+  const speedMap = { slow:2.2, normal:1.8, fast:1.45 };
+  const baseDur = speedMap[speed] || 1.8;
+
+  for (let i=0;i<count;i++){
+    const sp = document.createElement('span');
+    sp.className = 'kissParticle';
+    sp.textContent = Math.random()<0.5 ? '💋' : '❤️';
+
+    const scale = (mode==='burst') ? 0.8 + Math.random()*0.3 : 1;
+    sp.style.fontSize = `${Math.round(size*scale)}px`;
+
+    const sx = ORIGIN.x + (Math.random()*16 - 8);
+    const sy = ORIGIN.y + (Math.random()*16 - 8);
+    let tx = HEART.x, ty = HEART.y;
+
+    if (mode==='burst'){
+      const radius=60, ang=Math.random()*Math.PI*2, r=Math.random()*radius;
+      tx += Math.cos(ang)*r; ty += Math.sin(ang)*r;
+    }
+
+    const mx = (sx+tx)/2 + (Math.random()*90 - 45);
+    const my = (sy+ty)/2 - (mode==='curve' ? (40+Math.random()*60) : (15+Math.random()*30));
+
+    sp.style.setProperty('--sx', `${sx}px`);
+    sp.style.setProperty('--sy', `${sy}px`);
+    sp.style.setProperty('--mx', `${mx}px`);
+    sp.style.setProperty('--my', `${my}px`);
+    sp.style.setProperty('--tx', `${tx}px`);
+    sp.style.setProperty('--ty', `${ty}px`);
+    sp.style.setProperty('--rot', `${Math.random()*20-10}deg`);
+    sp.style.setProperty('--dur', `${(baseDur + Math.random()*0.4).toFixed(2)}s`);
+    sp.style.setProperty('--delay', `${i * (mode==='burst' ? 0.03 : 0.08)}s`);
+
+    stage.appendChild(sp);
+    const total = (parseFloat(sp.style.getPropertyValue('--dur')) + i * (mode==='burst'?0.03:0.08)) * 1000 + 200;
+    setTimeout(()=> sp.remove(), total);
+  }
+}
+
+/* ===== Animación principal ===== */
+function playOnce(){
+  stage.classList.remove('play');
+  void stage.offsetWidth;
+  stage.classList.add('play');
+  pulseRing();
+  sendKisses(8,{mode:'curve',speed:'slow',size:22});
+}
+
+/* autoplay + tap */
+playOnce();
+if (tap) tap.addEventListener('click', () => {
+  playOnce();
+  sendKisses(10,{mode:'burst',speed:'normal',size:18});
+});
+
+/* ===== Carta: abrir/cerrar y disparar besitos ===== */
+const btnCarta = document.getElementById('btnCarta');
+const cartaMsg = document.getElementById('cartaMensaje');
+const btnCerrarCarta = document.getElementById('btnCerrarCarta');
+const btnBesitosCarta = document.getElementById('btnBesitosCarta');
+
+function abrirCarta(){
+  cartaMsg.hidden = false;
+  btnCarta.setAttribute('aria-expanded','true');
+  // extra: besitos románticos al abrir
+  sendKisses(12,{mode:'curve',speed:'slow',size:22});
+}
+function cerrarCarta(){
+  cartaMsg.hidden = true;
+  btnCarta.setAttribute('aria-expanded','false');
+}
+if (btnCarta) btnCarta.addEventListener('click', () => {
+  if (cartaMsg.hidden) abrirCarta(); else cerrarCarta();
+});
+if (btnCerrarCarta) btnCerrarCarta.addEventListener('click', cerrarCarta);
+if (btnBesitosCarta) btnBesitosCarta.addEventListener('click', () => {
+  playOnce();
+  sendKisses(20,{mode:'burst',speed:'slow',size:18});
+  if (hint) hint.textContent = 'Te mando mil besitos 💖';
+});
+</script>
+</body>
+</html>
